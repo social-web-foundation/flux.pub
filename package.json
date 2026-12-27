@@ -1,6 +1,6 @@
 {
   "name": "flux.pub",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "ActivityPub aggregation and remix service",
   "keywords": [
     "activitypub",
