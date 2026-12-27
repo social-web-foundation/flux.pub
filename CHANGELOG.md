@@ -8,6 +8,29 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-27
+
+### Added
+
+- Serve the default ap-components stylesheet at `GET /css/default.css`.
+- Render more Activity Streams activity, actor, and object types in profile
+  feeds through ap-components.
+
+### Changed
+
+- Update the @evanp/activitypub-bot development dependency and Docker base image.
+- Refresh profile pages with the default ap-components theme, including light
+  and dark colour schemes, and normalize content through JSON-LD models.
+- Update locked transitive development dependencies: ap-components, DOMPurify,
+  http-message-sig, and structured-headers.
+
+### Fixed
+
+- Improve profile and feed layouts, Activity Streams type selection, icon
+  rendering, and link handling, including Mention and Hashtag destinations.
+- Reuse embedded collection pages without fetching them again and avoid
+  duplicate card borders.
+
 ## [0.4.0] - 2026-12-17
 
 ### Added
@@ -103,7 +126,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Skip activities the bot has already announced.
 - Prevent announcement loops whose `Announce` chain contains one of the bot's own announcements.
 
-[Unreleased]: https://github.com/social-web-foundation/flux.pub/compare/v0.4.0...HEAD
+[Unreleased]: https://github.com/social-web-foundation/flux.pub/compare/v0.5.0...HEAD
+[0.5.0]: https://github.com/social-web-foundation/flux.pub/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/social-web-foundation/flux.pub/compare/v0.3.3...v0.4.0
 [0.3.3]: https://github.com/social-web-foundation/flux.pub/compare/v0.3.2...v0.3.3
 [0.3.2]: https://github.com/social-web-foundation/flux.pub/compare/v0.3.1...v0.3.2
