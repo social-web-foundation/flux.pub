@@ -12,6 +12,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - Add the `FluxBot.handlesPublic` getter to opt in to queued delivery of
   public activities.
+- Add `npm run lint` to run ESLint with neostandard on JavaScript and
+  markdownlint-cli2 on Markdown. Run both checks before tests on `main` and
+  version tags.
 
 ### Changed
 
@@ -50,7 +53,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
-- Update @evanp/activitypub-bot, @evanp/activitypub-nock, and activitystrea.ms, and the Docker base image.
+- Update @evanp/activitypub-bot, @evanp/activitypub-nock, and activitystrea.ms,
+  and the Docker base image.
 
 ### Fixed
 
@@ -116,24 +120,38 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
-- `FluxBot`, built on `@evanp/activitypub-bot`, with configurable source actors and delivery of announcements to followers.
-- Source reconciliation on initialization and restart: retain configured accepted and pending follows, follow new sources, and undo follows for removed sources.
-- Support for WebFinger addresses, including the optional `acct:` scheme, and HTTPS ActivityPub actor IDs in the same source list.
-- Integration tests covering initialization, restart with the same database, external follows, activity delivery, source formats, quiet public activities, and announcement loops, using RFC 9421 message signatures.
-- README documentation for the `FluxBot` interface, milestone user stories, and Mermaid class and sequence diagrams.
-- Docker image based on `activitypub-bot`, with `FluxBot` available at `/opt/flux.pub/fluxbot.js` and a mountable bots configuration at `/etc/bots.js`.
-- GitHub Actions workflow that tests `main` and version-tag pushes, builds multi-platform images in GHCR tagged by commit SHA, smoke tests `/readyz`, and promotes the tested image to semantic version tags.
+- `FluxBot`, built on `@evanp/activitypub-bot`, with configurable source actors
+  and delivery of announcements to followers.
+- Source reconciliation on initialization and restart: retain configured
+  accepted and pending follows, follow new sources, and undo follows for removed
+  sources.
+- Support for WebFinger addresses, including the optional `acct:` scheme, and
+  HTTPS ActivityPub actor IDs in the same source list.
+- Integration tests covering initialization, restart with the same database,
+  external follows, activity delivery, source formats, quiet public activities,
+  and announcement loops, using RFC 9421 message signatures.
+- README documentation for the `FluxBot` interface, milestone user stories, and
+  Mermaid class and sequence diagrams.
+- Docker image based on `activitypub-bot`, with `FluxBot` available at
+  `/opt/flux.pub/fluxbot.js` and a mountable bots configuration at
+  `/etc/bots.js`.
+- GitHub Actions workflow that tests `main` and version-tag pushes, builds
+  multi-platform images in GHCR tagged by commit SHA, smoke tests `/readyz`, and
+  promotes the tested image to semantic version tags.
 
 ### Changed
 
-- Announce incoming public activities by their activity IDs, including `Create`, `Update`, `Delete`, `Announce`, and `Like` activities.
+- Announce incoming public activities by their activity IDs, including `Create`,
+  `Update`, `Delete`, `Announce`, and `Like` activities.
 - Use temporary SQLite files by default in integration tests.
 
 ### Fixed
 
-- Skip quiet public activities with `Public` in `cc` and absent from both `to` and `audience`.
+- Skip quiet public activities with `Public` in `cc` and absent from both `to`
+  and `audience`.
 - Skip activities the bot has already announced.
-- Prevent announcement loops whose `Announce` chain contains one of the bot's own announcements.
+- Prevent announcement loops whose `Announce` chain contains one of the bot's
+  own announcements.
 
 [Unreleased]: https://github.com/social-web-foundation/flux.pub/compare/v0.5.0...HEAD
 [0.5.0]: https://github.com/social-web-foundation/flux.pub/compare/v0.4.0...v0.5.0

@@ -33,7 +33,7 @@ export async function removeTestDatabase () {
 export async function cleanupTestDatabase (scope = {}) {
   const databaseUrl = getTestDatabaseUrl()
   if (databaseUrl === SQLITE_MEMORY_URL) return
-  
+
   const connection = new Sequelize(databaseUrl, { logging: false })
   try {
     await connection.authenticate()
@@ -41,8 +41,8 @@ export async function cleanupTestDatabase (scope = {}) {
     // Clear all tables in reverse dependency order
     const tables = [
       'actorcollectionpage', 'actorcollection', 'lastactivity', 'botdata',
-      'new_keys', 'new_remotekeys', 'pages', 'collections', 'objects', 
-      'endpoint_cache', 'server_stats', 'rate_limit', 'remote_object_cache', 
+      'new_keys', 'new_remotekeys', 'pages', 'collections', 'objects',
+      'endpoint_cache', 'server_stats', 'rate_limit', 'remote_object_cache',
       'signature_policy', 'job', 'failed_job', 'actoroutbox', 'domain_block'
     ]
     for (const table of tables) {

@@ -16,7 +16,9 @@ A server to consolidate all your ActivityPub accounts.
 
 ## Description
 
-flux.pub is an ActivityPub aggregation and remix service that helps users manage multiple ActivityPub accounts from a single interface. It aggregates content from various federated social networks and provides a unified experience.
+flux.pub is an ActivityPub aggregation and remix service that helps users manage
+multiple ActivityPub accounts from a single interface. It aggregates content
+from various federated social networks and provides a unified experience.
 
 ## Features
 
@@ -35,7 +37,8 @@ cd flux.pub
 # Install dependencies
 npm install
 
-# Run tests
+# Lint JavaScript and Markdown, then run tests
+npm run lint
 npm test
 ```
 
@@ -76,8 +79,11 @@ environment variable to use a different path. The framework also accepts `PORT`,
 
 ### Continuous integration and releases
 
-The [GitHub Actions workflow](.github/workflows/main.yml) lints the workflow and
-runs `npm ci` and `npm test` on pushes to `main` and version tags such as `v1.2.3`.
+On pushes to `main` and version tags such as `v1.2.3`, the
+[GitHub Actions workflow](.github/workflows/main.yml) checks the workflow
+with actionlint, installs dependencies with `npm ci`, then runs `npm run lint`
+and `npm test`. The lint step checks JavaScript with ESLint and neostandard
+(`lint:js`) and Markdown with markdownlint-cli2 (`lint:md`).
 
 Version tags also build an image for AMD64 and ARM64 and push it to
 `ghcr.io/social-web-foundation/flux.pub`, tagged with the full commit SHA. The
@@ -96,6 +102,8 @@ source actors to its followers.
 
 `new FluxBot(username, options = {})`
 
+<!-- markdownlint-disable MD013 -- Table rows cannot be wrapped. -->
+
 | Parameter | Type | Default | Description |
 | --- | --- | --- | --- |
 | `username` | `string` | Required | The bot's local username. Register the instance under the same username in the activitypub-bot app's `bots` option. |
@@ -111,6 +119,8 @@ The constructor accepts these options:
 | `icon` | `URL` or `null` | `null` | The bot's avatar image URL. |
 | `image` | `URL` or `null` | `null` | The bot's header image URL. |
 | `checkSignature` | `boolean` | `true` | Whether the framework requires valid HTTP signatures on incoming activities. |
+
+<!-- markdownlint-enable MD013 -->
 
 All options except `sources` are handled by the base `Bot` class.
 
@@ -157,7 +167,8 @@ contain one of its own announcements.
 
 ## Configuration
 
-Configuration options can be set via environment variables or configuration files. See the configuration documentation for available options.
+Configuration options can be set via environment variables or configuration
+files. See the configuration documentation for available options.
 
 ## Contributing
 
@@ -171,7 +182,8 @@ Contributions are welcome! Please feel free to submit a Pull Request.
 
 ## License
 
-This project is licensed under the AGPL-3.0 License - see the [LICENSE](LICENSE) file for details.
+This project is licensed under the AGPL-3.0 License - see the [LICENSE](LICENSE)
+file for details.
 
 ## Credits
 
