@@ -8,17 +8,30 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-28
+
 ### Added
 
-- Add the `FluxBot.handlesPublic` getter to opt in to queued delivery of
-  public activities.
+- Add and test the `FluxBot.handlesPublic` getter. It returns `true` to opt in
+  to queued delivery of public activities.
+- Configure the Docker image's public fanout workers with `FANOUT_PUBLIC`
+  (default 1) and per-bot delivery workers with `DELIVER_PUBLIC` (default 2).
 - Add `npm run lint` to run ESLint with neostandard on JavaScript and
   markdownlint-cli2 on Markdown. Run both checks before tests on `main` and
-  version tags.
+  version tags. Share one Markdown configuration between the CLI and VS Code.
 
 ### Changed
 
-- Update the @evanp/activitypub-bot development dependency and Docker base image.
+- Update the `@evanp/activitypub-bot` development dependency and Docker base
+  image.
+
+### Fixed
+
+- Prevent slow public activity handlers from causing inbox timeouts. Actor
+  and shared inboxes now return HTTP 202 after queueing public activities,
+  without waiting for `FluxBot.onPublic()` to finish.
+- Honor zero worker counts and the `--allow-private` flag in the Docker
+  image's `activitypub-bot` command.
 
 ## [0.5.0] - 2026-12-27
 
@@ -153,7 +166,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Prevent announcement loops whose `Announce` chain contains one of the bot's
   own announcements.
 
-[Unreleased]: https://github.com/social-web-foundation/flux.pub/compare/v0.5.0...HEAD
+[Unreleased]: https://github.com/social-web-foundation/flux.pub/compare/v0.6.0...HEAD
+[0.6.0]: https://github.com/social-web-foundation/flux.pub/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/social-web-foundation/flux.pub/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/social-web-foundation/flux.pub/compare/v0.3.3...v0.4.0
 [0.3.3]: https://github.com/social-web-foundation/flux.pub/compare/v0.3.2...v0.3.3
