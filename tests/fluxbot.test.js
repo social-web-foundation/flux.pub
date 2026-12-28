@@ -90,6 +90,11 @@ describe('FluxBot', () => {
     await app.onIdle()
   }
 
+  it('opts in to public activity delivery', () => {
+    const fluxBot = new FluxBot('flux', { sources })
+    assert.strictEqual(fluxBot.handlesPublic, true)
+  })
+
   it('defers source reconciliation until network initialization', async (t) => {
     const fluxBot = new FluxBot('flux', { sources })
     const app = await makeApp({
